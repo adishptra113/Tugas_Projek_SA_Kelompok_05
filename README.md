@@ -5,7 +5,7 @@ Perencana Anggaran Knapsack (0/1). Isi saat ini:
 | Bagian | Penanggung jawab | File |
 |---|---|---|
 | Brute Force, generator data, CSV, dataset | Anggota 1 - Adi Saputra | `algorithms/brute_force.py`, `data/*` |
-| Greedy, DP 0/1 Knapsack, kasus Greedy gagal | Anggota 2 - Rasya Raikhandy Z | `algorithms/greedy.py`, `algorithms/dp.py`, `algorithms/greedy_failure.py`, `algorithms/common.py` |
+| Greedy, DP 0/1 Knapsack, kasus Greedy gagal | Anggota 2 - Adi Saputra | `algorithms/greedy.py`, `algorithms/dp.py`, `algorithms/greedy_failure.py`, `algorithms/common.py` |
 | Penggabungan (perbandingan semua algoritma) | - | `main.py`, `tests/test_main.py` |
 
 ## Antarmuka (disepakati kelompok)
