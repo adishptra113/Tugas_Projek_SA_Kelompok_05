@@ -56,3 +56,20 @@ def test_main_greedy_ditandai_suboptimal_pada_kasus_gagal(tmp_path, capsys):
     main.main(["--csv", str(p), "--budget", "50"])
     out = capsys.readouterr().out
     assert "SUBOPTIMAL (-60)" in out
+
+
+def test_main_memuat_backtracking_dan_bnb_semua_optimal_sama():
+    nama = [n for n, _ in main.muat_algoritma()]
+    assert nama == ["Brute Force", "Greedy", "DP 0/1 Knapsack", "Backtracking", "Branch and Bound"]
+    items, budget = generate_instance(14, seed=3)
+    by = {h["nama"]: h for h in main.bandingkan(items, budget)}
+    for n in ("Backtracking", "Branch and Bound"):
+        assert (by[n]["value"], by[n]["cost"]) == (by["DP 0/1 Knapsack"]["value"], by["DP 0/1 Knapsack"]["cost"])
+
+
+def test_backtracking_dilewati_bila_node_melewati_batas(monkeypatch):
+    monkeypatch.setattr(main, "BATAS_NODE", 1000)
+    items, budget = generate_instance(30, seed=1)
+    by = {h["nama"]: h for h in main.bandingkan(items, budget)}
+    assert "dilewati" in by["Backtracking"]
+    assert "value" in by["Branch and Bound"]

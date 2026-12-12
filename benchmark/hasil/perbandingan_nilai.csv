@@ -1,0 +1,36 @@
+n,algoritma,status,nilai_rata2,biaya_rata2,persen_optimal_rata2,jumlah_optimal,ok
+10,Brute Force,OK,768,263.8,100,5,5
+10,Greedy,OK,764.8,253.4,99.6185532,3,5
+10,DP 0/1 Knapsack,OK,768,263.8,100,5,5
+10,Backtracking,OK,768,263.8,100,5,5
+10,Branch and Bound,OK,768,263.8,100,5,5
+15,Brute Force,OK,1201,379.2,100,5,5
+15,Greedy,OK,1201,379.2,100,5,5
+15,DP 0/1 Knapsack,OK,1201,379.2,100,5,5
+15,Backtracking,OK,1201,379.2,100,5,5
+15,Branch and Bound,OK,1201,379.2,100,5,5
+20,Brute Force,OK,1619.2,521.4,100,5,5
+20,Greedy,OK,1607.2,503.4,99.2639969,1,5
+20,DP 0/1 Knapsack,OK,1619.2,521.4,100,5,5
+20,Backtracking,OK,1619.2,521.4,100,5,5
+20,Branch and Bound,OK,1619.2,521.4,100,5,5
+25,Brute Force,OK,2061.8,658.2,100,5,5
+25,Greedy,OK,2040.8,639.4,99.0497853,2,5
+25,DP 0/1 Knapsack,OK,2061.8,658.2,100,5,5
+25,Backtracking,DNF (5/5),,,,0,0
+25,Branch and Bound,OK,2061.8,658.2,100,5,5
+30,Brute Force,SKIP,,,,0,0
+30,Greedy,OK,2539,768.2,99.5518923,1,5
+30,DP 0/1 Knapsack,OK,2550.6,776.6,100,5,5
+30,Backtracking,DNF (5/5),,,,0,0
+30,Branch and Bound,OK,2550.6,776.6,100,5,5
+50,Brute Force,SKIP,,,,0,0
+50,Greedy,OK,4170.4,1349.8,99.8275129,3,5
+50,DP 0/1 Knapsack,OK,4177.6,1356.2,100,5,5
+50,Backtracking,DNF (5/5),,,,0,0
+50,Branch and Bound,OK,4177.6,1356.2,100,5,5
+100,Brute Force,SKIP,,,,0,0
+100,Greedy,OK,8349.8,2626.6,99.9090768,0,5
+100,DP 0/1 Knapsack,OK,8357.4,2632.6,100,5,5
+100,Backtracking,DNF (5/5),,,,0,0
+100,Branch and Bound,OK,8357.4,2632.6,100,5,5

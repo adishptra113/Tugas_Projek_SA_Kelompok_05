@@ -11,6 +11,7 @@ import importlib
 import sys
 import time
 
+from algorithms.limits import NodeLimitExceeded
 from data.csv_io import read_items
 from data.generator import generate_instance
 
@@ -23,6 +24,7 @@ ALGORITMA = [
     ("Branch and Bound", "algorithms.branch_and_bound"),
 ]
 BATAS_BRUTE_FORCE = 25
+BATAS_NODE = 5_000_000     # Backtracking / B&B dihentikan bila node melewati batas ini
 
 
 def muat_algoritma():
@@ -43,8 +45,13 @@ def bandingkan(items, budget, algoritma=None):
         if modul.__name__.endswith("brute_force") and len(items) > BATAS_BRUTE_FORCE:
             hasil.append({"nama": nama, "dilewati": f"n > {BATAS_BRUTE_FORCE}"})
             continue
+        kw = {"max_nodes": BATAS_NODE} if modul.__name__.endswith(("backtracking", "branch_and_bound")) else {}
         mulai = time.perf_counter()
-        selected, value, cost, nodes = modul.solve(items, budget)
+        try:
+            selected, value, cost, nodes = modul.solve(items, budget, **kw)
+        except NodeLimitExceeded:
+            hasil.append({"nama": nama, "dilewati": f"> {BATAS_NODE} node"})
+            continue
         hasil.append({"nama": nama, "value": value, "cost": cost, "nodes": nodes,
                       "detik": time.perf_counter() - mulai, "selected": selected})
     return hasil
