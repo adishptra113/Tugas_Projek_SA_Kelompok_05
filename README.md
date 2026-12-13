@@ -8,8 +8,27 @@ Perencana Anggaran Knapsack (0/1). Isi saat ini:
 | Greedy, DP 0/1 Knapsack, kasus Greedy gagal | Anggota 2 - Adi Saputra | `algorithms/greedy.py`, `algorithms/dp.py`, `algorithms/greedy_failure.py`, `algorithms/common.py` |
 | Backtracking, Branch and Bound | Anggota 3 - Muhammad Faisal Annaafi | `algorithms/backtracking.py`, `algorithms/branch_and_bound.py`, `algorithms/limits.py`, `tests/test_anggota3.py` |
 | Benchmark dan grafik | Anggota 4 - Bg Dwi A | `benchmark/runner.py`, `benchmark/grafik.py`, `benchmark/hasil/*`, `tests/test_benchmark.py` |
+| UI, integrasi, pengujian | Anggota 5 - Nabil Putra Hudaya | `ui/app.py`, `main.py`, `tests/test_algorithms.py`, `tests/test_ui.py` |
 | Draf laporan Anggota 3 dan 4 | - | `docs/draf_anggota3_backtracking_bnb.md`, `docs/draf_anggota4_hasil_eksperimen.md` |
 | Penggabungan (perbandingan semua algoritma) | - | `main.py`, `tests/test_main.py` |
+
+## Instalasi dan menjalankan
+Butuh Python 3.10 atau lebih baru.
+```
+git clone https://github.com/adishptra113/Tugas_Projek_SA_Kelompok_05.git
+cd Tugas_Projek_SA_Kelompok_05
+python -m venv .venv
+.venv\Scripts\activate            # Windows
+source .venv/bin/activate         # Linux / macOS
+pip install -r requirements.txt
+python main.py --ui               # antarmuka web di http://localhost:8501
+python main.py                    # perbandingan di terminal
+python -m pytest -q               # pengujian
+```
+
+Di antarmuka web: pilih sumber data (studi kasus, contoh kecil, acak, atau CSV), ubah tabel bila perlu,
+isi anggaran, centang algoritma, lalu tekan **Hitung rencana**. Satuan anggaran harus sama dengan kolom
+biaya. Data studi kasus memakai ribuan rupiah (15000 berarti Rp15.000.000).
 
 ## Antarmuka (disepakati kelompok)
 ```python
@@ -84,7 +103,8 @@ python main.py --csv data/studi_kasus_kegiatan_kampus.csv --budget 15000 --detai
 ```
 `main.py` otomatis memuat semua algoritma yang ada di folder `algorithms/`
 (brute_force, greedy, dp, backtracking, branch_and_bound). Backtracking / B&B dilewati bila
-node melewati `BATAS_NODE` (5 juta) dan Brute Force dilewati bila n > 25.
+node melewati `BATAS_NODE` (5 juta), Brute Force dilewati bila n > 25, dan DP dilewati bila
+tabelnya melebihi 20 juta sel.
 
 ## Menjalankan pengujian
 ```
