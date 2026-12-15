@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knapsack Planner - Perencana Anggaran 0/1 (Kelompok 05)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <div class="app-shell" id="app-shell" data-rail="expanded">
+    <!-- Rail Navigasi Desktop (kolapsibel) -->
+    <aside class="nav-rail" aria-label="Navigasi utama desktop">
+      <div class="rail-header">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">KP</span>
+          <div class="brand-text">
+            <span class="brand-name">Knapsack Planner</span>
+            <span class="brand-sub">Kelompok 05</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="icon-btn rail-toggle"
+          id="rail-collapse-btn"
+          aria-expanded="true"
+          aria-label="Ciutkan atau bentangkan bilah navigasi"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="rail-nav" aria-label="Menu halaman">
+        <div class="nav-group-label">Perencana</div>
+        <a href="#dashboard" class="nav-link is-active" data-nav="dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span class="nav-label">Beranda</span>
+        </a>
+        <a href="#items" class="nav-link" data-nav="items">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+          </svg>
+          <span class="nav-label">Daftar Item</span>
+        </a>
+        <a href="#add_item" class="nav-link" data-nav="add_item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v8M8 12h8" />
+          </svg>
+          <span class="nav-label">Tambah Item</span>
+        </a>
+
+        <div class="nav-group-label">Analisis &amp; Info</div>
+        <a href="#algorithms" class="nav-link" data-nav="algorithms">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h10M4 18h6" />
+            <circle cx="18" cy="15" r="3" />
+          </svg>
+          <span class="nav-label">Lab Algoritma</span>
+        </a>
+        <a href="#summary" class="nav-link" data-nav="summary">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+          </svg>
+          <span class="nav-label">Rekap &amp; Benchmark</span>
+        </a>
+        <a href="#profile" class="nav-link" data-nav="profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c1.5-4 14.5-4 16 0" />
+          </svg>
+          <span class="nav-label">Profil &amp; Laporan</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-ghost back-btn is-hidden" id="back-btn" aria-label="Kembali ke halaman sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            <span>Kembali</span>
+          </button>
+          <div class="topbar-brand-mobile">
+            <span class="brand-mark-sm" aria-hidden="true">KP</span>
+            <span class="topbar-title" id="topbar-page-title">Beranda</span>
+          </div>
+        </div>
+
+        <!-- Navigasi Segmented Tablet -->
+        <nav class="tablet-nav" aria-label="Navigasi tablet">
+          <a href="#dashboard" class="tab-pill is-active" data-nav="dashboard">Beranda</a>
+          <a href="#items" class="tab-pill" data-nav="items">Item</a>
+          <a href="#algorithms" class="tab-pill" data-nav="algorithms">Algoritma</a>
+          <a href="#summary" class="tab-pill" data-nav="summary">Rekap</a>
+          <a href="#profile" class="tab-pill" data-nav="profile">Profil</a>
+        </nav>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn-outline" id="theme-toggle-btn" aria-label="Ubah tema terang atau gelap">
+            <span id="theme-toggle-label">Mode Gelap</span>
+          </button>
+          <a href="#profile" class="avatar-link" data-nav="profile" aria-label="Buka profil dan pengaturan">
+            <span id="header-avatar-initials">K5</span>
+          </a>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- Status Global (Loading / Error / Feedback) -->
+        <div id="global-status" class="status-banner is-hidden" role="status" aria-live="polite"></div>
+
+        <!-- 1. HALAMAN BERANDA (DASHBOARD) -->
+        <section id="view-dashboard" class="view-section" aria-labelledby="page-h1">
+          <!-- Bar Skenario Aktif (mirip pemilih akun di referensi) -->
+          <div class="scenario-bar">
+            <div class="field-inline">
+              <label for="scenario-select" class="sr-only">Pilih skenario anggaran aktif</label>
+              <select id="scenario-select" class="select-control"></select>
+            </div>
+            <button type="button" class="btn-secondary" id="goto-add-scenario-btn">
+              + Skenario
+            </button>
+          </div>
+
+          <!-- Hero Biru Oceanic (mirip hero saldo di referensi) -->
+          <div class="hero-card">
+            <div class="hero-top">
+              <div>
+                <p class="hero-greeting" id="hero-greeting">Halo, Kelompok 05</p>
+                <h1 class="hero-heading" id="page-h1">Perencana Anggaran Knapsack 0/1</h1>
+                <p class="hero-subtitle" id="hero-scenario-desc">
+                  Memuat skenario awal dari repositori...
+                </p>
+              </div>
+              <div class="hero-badge-box" aria-hidden="true">
+                <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                  <rect x="6" y="12" width="36" height="26" rx="6" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.75)" stroke-width="2" />
+                  <path d="M12 12V9a4 4 0 014-4h16a4 4 0 014 4v3" stroke="rgba(255,255,255,0.85)" stroke-width="2" />
+                  <rect x="28" y="21" width="14" height="8" rx="4" fill="#FFFFFF" />
+                  <circle cx="32" cy="25" r="1.5" fill="#0369A1" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="balance-panel">
+              <div class="balance-primary">
+                <span class="balance-label" id="hero-budget-label">Anggaran Tersedia</span>
+                <div class="balance-value" id="hero-budget-value">0</div>
+                <span class="balance-meta" id="hero-budget-meta">0 item terdaftar</span>
+              </div>
+              <div class="balance-kpis">
+                <div class="kpi-mini">
+                  <span class="kpi-label">Nilai Optimal</span>
+                  <strong class="kpi-val" id="hero-optimal-value">-</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span class="kpi-label">Biaya Terpakai</span>
+                  <strong class="kpi-val" id="hero-used-cost">-</strong>
+                </div>
+                <div class="kpi-mini">
+                  <span class="kpi-label">Sisa Dana</span>
+                  <strong class="kpi-val" id="hero-remaining-budget">-</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Tombol Aksi Cepat (sesuai referensi layout) -->
+          <div class="quick-actions" role="group" aria-label="Aksi cepat perencana">
+            <button type="button" class="quick-tile" data-goto="add_item">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 8v8M8 12h8" />
+                </svg>
+              </span>
+              <span class="quick-label">Tambah Item</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="items">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+                  <rect x="9" y="3" width="6" height="4" rx="1" />
+                  <path d="M9 12h6M9 16h4" />
+                </svg>
+              </span>
+              <span class="quick-label">Daftar Item</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="algorithms">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 6h16M4 12h10M4 18h6" />
+                  <circle cx="18" cy="15" r="3" />
+                </svg>
+              </span>
+              <span class="quick-label">Bandingkan</span>
+            </button>
+            <button type="button" class="quick-tile" data-goto="summary">
+              <span class="quick-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+                </svg>
+              </span>
+              <span class="quick-label">Rekap &amp; Grafik</span>
+            </button>
+          </div>
+
+          <!-- Kontrol Hitung Rencana & Pemilihan Algoritma -->
+          <section class="panel" aria-labelledby="solver-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="solver-heading">Jalankan Perencanaan</h2>
+                <p class="panel-sub">Atur anggaran dan centang algoritma yang ingin dibandingkan.</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" class="btn-outline" id="download-plan-csv-btn">Unduh Rencana CSV</button>
+              </div>
+            </div>
+
+            <div class="solver-controls">
+              <div class="form-field">
+                <label for="dashboard-budget-input">Anggaran (<span id="dashboard-unit-label">unit</span>)</label>
+                <input type="number" id="dashboard-budget-input" class="input-control" min="0" step="1" value="15000">
+              </div>
+              <div class="algo-checks-wrap">
+                <span class="field-caption">Algoritma aktif</span>
+                <div class="algo-checks" id="dashboard-algo-checks"></div>
+              </div>
+              <div class="solve-btn-wrap">
+                <button type="button" class="btn-primary" id="run-solve-btn">Hitung Rencana</button>
+              </div>
+            </div>
+
+            <div id="dashboard-solve-banner" class="solve-summary-strip is-hidden"></div>
+          </section>
+
+          <!-- Daftar Item Terpilih pada Rencana Terbaik (mirip Transaksi Terakhir di referensi) -->
+          <section class="section-block" aria-labelledby="selected-list-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="selected-list-heading">Rencana Item Terpilih</h2>
+                <p class="panel-sub" id="selected-list-subtitle">Menunggu perhitungan algoritma...</p>
+              </div>
+              <button type="button" class="btn-outline" data-goto="items">Lihat Semua Item</button>
+            </div>
+            <div id="dashboard-selected-list" class="card-list"></div>
+          </section>
+        </section>
+
+        <!-- 2. HALAMAN DAFTAR ITEM & DETAIL MODAL -->
+        <section id="view-items" class="view-section is-hidden" aria-labelledby="items-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="items-heading" class="view-title">Daftar Item &amp; Sumber Data</h2>
+              <p class="panel-sub" id="items-subtitle">Kelola item, impor CSV, atau buat data acak.</p>
+            </div>
+            <div class="inline-btn-row">
+              <button type="button" class="btn-outline" id="export-items-csv-btn">Ekspor Dataset CSV</button>
+              <button type="button" class="btn-primary" data-goto="add_item">+ Tambah Item</button>
+            </div>
+          </div>
+
+          <!-- Bar Pencarian & Filter (sesuai Screen 8 & 10 di referensi) -->
+          <div class="panel">
+            <div class="info-pill-bar" id="items-summary-strip">Skenario aktif</div>
+            <div class="filter-toolbar">
+              <div class="form-field grow">
+                <label for="items-search-input">Cari Item</label>
+                <input type="search" id="items-search-input" class="input-control" placeholder="Ketik nama item atau kegiatan...">
+              </div>
+              <div class="form-field">
+                <label for="items-filter-select">Status Rencana</label>
+                <select id="items-filter-select" class="select-control">
+                  <option value="all">Semua Item</option>
+                  <option value="selected">Terpilih Optimal</option>
+                  <option value="unselected">Tidak Terpilih</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="items-sort-select">Urutkan</label>
+                <select id="items-sort-select" class="select-control">
+                  <option value="input">Urutan Input</option>
+                  <option value="ratio_desc">Rasio (v/c) Tertinggi</option>
+                  <option value="value_desc">Nilai Terbesar</option>
+                  <option value="cost_asc">Biaya Terkecil</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Kartu Item -->
+          <div id="items-card-list" class="card-list"></div>
+
+          <!-- Panel Impor CSV & Generator Data Acak (`data/csv_io.py` & `data/generator.py`) -->
+          <div class="two-col-grid">
+            <section class="panel" aria-labelledby="csv-import-heading">
+              <h3 id="csv-import-heading">Unggah CSV (data/csv_io.py)</h3>
+              <p class="panel-sub">Format wajib: kolom <code>name,cost,value</code> dengan bilangan bulat minimal 0.</p>
+              <div class="form-stack">
+                <div class="form-field">
+                  <label for="csv-file-input">Pilih berkas CSV</label>
+                  <input type="file" id="csv-file-input" class="input-control" accept=".csv,text/csv">
+                </div>
+                <div class="form-field">
+                  <label for="csv-text-input">Atau tempel isi CSV langsung</label>
+                  <textarea id="csv-text-input" class="input-control" rows="4" placeholder="name,cost,value&#10;A,10,60&#10;B,20,100&#10;C,30,120"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="csv-budget-input">Anggaran untuk data CSV (opsional)</label>
+                  <input type="number" id="csv-budget-input" class="input-control" min="0" step="1" placeholder="Kosongkan untuk 50% total biaya">
+                </div>
+                <button type="button" class="btn-primary" id="apply-csv-btn">Muat Data CSV ke Skenario Aktif</button>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="generator-heading">
+              <h3 id="generator-heading">Generator Data Acak (data/generator.py)</h3>
+              <p class="panel-sub">Hasil deterministik berdasarkan seed dan rasio anggaran terhadap total biaya.</p>
+              <form id="generator-form" class="form-stack">
+                <div class="two-col-compact">
+                  <div class="form-field">
+                    <label for="gen-n">Jumlah Item (n)</label>
+                    <input type="number" id="gen-n" class="input-control" min="1" max="100" value="15" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="gen-seed">Seed</label>
+                    <input type="number" id="gen-seed" class="input-control" min="0" value="42" required>
+                  </div>
+                </div>
+                <div class="two-col-compact">
+                  <div class="form-field">
+                    <label for="gen-ratio">Rasio Anggaran (0.05 - 1.0)</label>
+                    <input type="number" id="gen-ratio" class="input-control" min="0.05" max="1" step="0.05" value="0.5" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="gen-cost-max">Biaya Maks (min 1)</label>
+                    <input type="number" id="gen-cost-max" class="input-control" min="1" value="100" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn-secondary">Buat Dataset Acak Baru</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <!-- 3. HALAMAN TAMBAH / EDIT ITEM (sesuai Screen 4 & 7 referensi) -->
+        <section id="view-add_item" class="view-section is-hidden" aria-labelledby="add-item-heading">
+          <div class="narrow-form-card">
+            <h2 id="add-item-heading" class="view-title">Tambah Item Anggaran</h2>
+            <p class="panel-sub" id="add-item-scenario-hint">Item akan ditambahkan ke skenario aktif.</p>
+            <form id="add-item-form" class="form-stack">
+              <input type="hidden" id="edit-item-index" value="-1">
+              <div class="form-field">
+                <label for="item-name-input">Nama Kegiatan atau Barang</label>
+                <input type="text" id="item-name-input" class="input-control" placeholder="Contoh: Workshop Desain UI" required>
+              </div>
+              <div class="two-col-compact">
+                <div class="form-field">
+                  <label for="item-cost-input">Biaya (bilangan bulat)</label>
+                  <input type="number" id="item-cost-input" class="input-control" min="0" step="1" placeholder="Contoh: 2500" required>
+                </div>
+                <div class="form-field">
+                  <label for="item-value-input">Nilai Manfaat (bilangan bulat)</label>
+                  <input type="number" id="item-value-input" class="input-control" min="0" step="1" placeholder="Contoh: 70" required>
+                </div>
+              </div>
+              <div class="ratio-preview-box">
+                <span>Perkiraan Rasio Nilai / Biaya</span>
+                <strong id="item-ratio-preview">0</strong>
+              </div>
+              <div class="inline-btn-row">
+                <button type="button" class="btn-outline" id="cancel-add-item-btn">Batal</button>
+                <button type="submit" class="btn-primary grow" id="save-item-submit-btn">Simpan Item</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 4. HALAMAN TAMBAH SKENARIO (sesuai Screen 6 referensi) -->
+        <section id="view-add_scenario" class="view-section is-hidden" aria-labelledby="add-scenario-heading">
+          <div class="narrow-form-card">
+            <h2 id="add-scenario-heading" class="view-title">Tambah Skenario Anggaran</h2>
+            <p class="panel-sub">Bagaimana Anda ingin memberi nama skenario anggaran baru Anda?</p>
+            <form id="add-scenario-form" class="form-stack">
+              <div class="form-field">
+                <label for="scenario-name-input">Nama Skenario</label>
+                <input type="text" id="scenario-name-input" class="input-control" placeholder="Contoh: Anggaran Acara Himpunan" required>
+              </div>
+              <div class="two-col-compact">
+                <div class="form-field">
+                  <label for="scenario-unit-input">Satuan Biaya</label>
+                  <input type="text" id="scenario-unit-input" class="input-control" value="ribu Rp" required>
+                </div>
+                <div class="form-field">
+                  <label for="scenario-budget-input">Anggaran Awal</label>
+                  <input type="number" id="scenario-budget-input" class="input-control" min="0" step="1" value="10000" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="scenario-template-select">Isi Awal Item</label>
+                <select id="scenario-template-select" class="select-control">
+                  <option value="empty">Mulai kosong (tambah item manual)</option>
+                  <option value="kampus">Salin dari Studi Kasus Kampus (15 item)</option>
+                  <option value="contoh">Salin dari Contoh Kecil (5 item)</option>
+                </select>
+              </div>
+              <div class="inline-btn-row">
+                <button type="button" class="btn-outline" data-goto="dashboard">Batal</button>
+                <button type="submit" class="btn-primary grow">Simpan Skenario</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 5. HALAMAN LAB ALGORITMA, TABEL DP & KASUS GREEDY GAGAL -->
+        <section id="view-algorithms" class="view-section is-hidden" aria-labelledby="algo-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="algo-heading" class="view-title">Lab Perbandingan 5 Algoritma</h2>
+              <p class="panel-sub">Uji Brute Force, Greedy, DP 0/1 Knapsack, Backtracking, dan Branch and Bound pada skenario aktif.</p>
+            </div>
+            <button type="button" class="btn-primary" id="algo-rerun-btn">Jalankan Ulang Semua</button>
+          </div>
+
+          <!-- Tabel Perbandingan 5 Algoritma -->
+          <div class="panel">
+            <h3>Hasil Perbandingan Skenario Aktif</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="algo-comparison-table">
+                <thead>
+                  <tr>
+                    <th>Algoritma</th>
+                    <th>Status</th>
+                    <th class="num">Nilai</th>
+                    <th class="num">Biaya</th>
+                    <th class="num">Node / Sel</th>
+                    <th class="num">Waktu (ms)</th>
+                    <th>Item Terpilih</th>
+                  </tr>
+                </thead>
+                <tbody id="algo-comparison-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Grafik SVG Waktu & Node pada Skenario Aktif -->
+          <div class="two-col-grid">
+            <div class="panel">
+              <h3>Berapa lama waktu eksekusi tiap algoritma (ms)?</h3>
+              <div id="algo-time-chart" class="chart-box"></div>
+            </div>
+            <div class="panel">
+              <h3>Bagaimana rasio nilai/biaya menentukan urutan Greedy?</h3>
+              <div id="greedy-ratio-list" class="mini-list"></div>
+            </div>
+          </div>
+
+          <!-- Visualisasi Tabel DP (`dp.build_table`) -->
+          <section class="panel" aria-labelledby="dp-table-heading">
+            <div class="panel-header">
+              <div>
+                <h3 id="dp-table-heading">Visualisasi Tabel Dynamic Programming (dp.build_table)</h3>
+                <p class="panel-sub">Sel yang dilewati saat penelusuran balik (traceback) ditandai warna biru tua dan hijau.</p>
+              </div>
+              <button type="button" class="btn-outline" id="load-dp-table-btn">Muat Tabel DP</button>
+            </div>
+            <div id="dp-table-container" class="dp-table-wrap"></div>
+          </section>
+
+          <!-- Lab Kasus Greedy Gagal (`algorithms/greedy_failure.py`) -->
+          <section class="panel" aria-labelledby="greedy-fail-heading">
+            <h3 id="greedy-fail-heading">Lab Kasus Greedy Tidak Optimal (algorithms/greedy_failure.py)</h3>
+            <p class="panel-sub">Tiga kasus klasik yang membuktikan strategi rasio terbesar tidak selalu menghasilkan nilai maksimum pada 0/1 Knapsack.</p>
+            <div id="greedy-cases-grid" class="three-col-cards"></div>
+
+            <div class="divider"></div>
+            <h4>Simulasi Statistik Optimalitas Greedy (statistik_greedy)</h4>
+            <form id="greedy-stats-form" class="filter-toolbar">
+              <div class="form-field">
+                <label for="gs-n">Jumlah Item (n)</label>
+                <input type="number" id="gs-n" class="input-control" min="1" max="40" value="12">
+              </div>
+              <div class="form-field">
+                <label for="gs-trials">Jumlah Percobaan</label>
+                <input type="number" id="gs-trials" class="input-control" min="10" max="500" value="100">
+              </div>
+              <div class="form-field">
+                <label for="gs-seed">Seed</label>
+                <input type="number" id="gs-seed" class="input-control" min="0" value="3">
+              </div>
+              <div class="form-field">
+                <label for="gs-ratio">Rasio</label>
+                <input type="number" id="gs-ratio" class="input-control" min="0.1" max="1" step="0.1" value="0.5">
+              </div>
+              <div class="solve-btn-wrap">
+                <button type="submit" class="btn-secondary">Hitung Statistik</button>
+              </div>
+            </form>
+            <div id="greedy-stats-result" class="stat-strip-grid is-hidden"></div>
+          </section>
+        </section>
+
+        <!-- 6. HALAMAN REKAP, GRAFIK & BENCHMARK (sesuai Screen 1 & 3 referensi + folder benchmark/) -->
+        <section id="view-summary" class="view-section is-hidden" aria-labelledby="summary-heading">
+          <div class="section-head">
+            <div>
+              <h2 id="summary-heading" class="view-title">Rekap Anggaran &amp; Benchmark</h2>
+              <p class="panel-sub">Ringkasan proporsi anggaran aktif serta data eksperimen <code>benchmark/runner.py</code>.</p>
+            </div>
+          </div>
+
+          <!-- 2 Kartu Ringkasan Biru (sesuai Screen 1 & 3 referensi dengan kontras WCAG AA) -->
+          <div class="stat-duo">
+            <div class="stat-box-primary">
+              <span class="stat-box-label">Total Nilai Optimal</span>
+              <strong class="stat-box-num" id="sum-opt-value">-</strong>
+              <span class="stat-box-foot" id="sum-opt-algo">Dari algoritma terbaik</span>
+            </div>
+            <div class="stat-box-sky">
+              <span class="stat-box-label">Anggaran Terpakai</span>
+              <strong class="stat-box-num" id="sum-used-cost">-</strong>
+              <span class="stat-box-foot" id="sum-used-pct">-</span>
+            </div>
+          </div>
+
+          <!-- 2 Grafik Interaktif (Donut Proporsi + Bar Perbandingan, sesuai Screen 1 & 3) -->
+          <div class="two-col-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Bagaimana proporsi biaya item terpilih terhadap anggaran?</h3>
+              </div>
+              <div id="summary-donut-chart" class="chart-box"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h3>Bagaimana pemangkasan node Backtracking vs Branch and Bound?</h3>
+              </div>
+              <div id="summary-pruning-chart" class="chart-box"></div>
+            </div>
+          </div>
+
+          <!-- Tabel Hasil CSV dari benchmark/hasil/ -->
+          <section class="panel" aria-labelledby="bench-csv-heading">
+            <div class="panel-header">
+              <div>
+                <h3 id="bench-csv-heading">Data Empiris Benchmark (benchmark/hasil/*.csv)</h3>
+                <p class="panel-sub">Pilih salah satu tabel hasil eksperimen kelompok.</p>
+              </div>
+              <div class="form-field">
+                <label for="bench-table-select" class="sr-only">Pilih tabel benchmark</label>
+                <select id="bench-table-select" class="select-control">
+                  <option value="ringkasan">ringkasan.csv (Rata-rata Waktu, Memori, Node)</option>
+                  <option value="perbandingan_nilai">perbandingan_nilai.csv (Kualitas Solusi)</option>
+                  <option value="batas_brute_force">batas_brute_force.csv (Batas Praktis 2^n)</option>
+                  <option value="pemangkasan_bt_vs_bnb">pemangkasan_bt_vs_bnb.csv (BT vs B&amp;B)</option>
+                  <option value="hasil_mentah">hasil_mentah.csv (Data Mentah Tiap Ulangan)</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="bench-data-table">
+                <thead id="bench-thead"></thead>
+                <tbody id="bench-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Jalankan Eksperimen Benchmark Langsung -->
+          <section class="panel" aria-labelledby="bench-run-heading">
+            <h3 id="bench-run-heading">Jalankan Benchmark Baru (benchmark/runner.py)</h3>
+            <p class="panel-sub">Menjalankan ulang pengukuran waktu (perf_counter), memori (tracemalloc), dan grafik Matplotlib.</p>
+            <form id="bench-run-form" class="filter-toolbar">
+              <div class="form-field grow">
+                <label for="bench-sizes">Daftar Ukuran n (pisahkan koma)</label>
+                <input type="text" id="bench-sizes" class="input-control" value="8, 10, 12, 16">
+              </div>
+              <div class="form-field">
+                <label for="bench-repeats">Ulangan</label>
+                <input type="number" id="bench-repeats" class="input-control" min="1" max="5" value="2">
+              </div>
+              <div class="form-field">
+                <label for="bench-bf-max">Batas Brute Force (n)</label>
+                <input type="number" id="bench-bf-max" class="input-control" min="5" max="22" value="14">
+              </div>
+              <div class="solve-btn-wrap">
+                <button type="submit" class="btn-primary" id="bench-run-btn">Jalankan Benchmark Cepat</button>
+              </div>
+            </form>
+            <div id="bench-run-log" class="status-banner is-hidden"></div>
+          </section>
+
+          <!-- Galeri 5 Grafik PNG dari benchmark/grafik.py -->
+          <section class="panel" aria-labelledby="bench-gallery-heading">
+            <h3 id="bench-gallery-heading">Galeri Grafik Matplotlib (benchmark/hasil/*.png)</h3>
+            <div id="bench-png-gallery" class="png-gallery"></div>
+          </section>
+        </section>
+
+        <!-- 7. HALAMAN PROFIL, PENGATURAN & LAPORAN (sesuai Screen 9 referensi + docs/*.md) -->
+        <section id="view-profile" class="view-section is-hidden" aria-labelledby="profile-heading">
+          <div class="two-col-grid">
+            <section class="panel" aria-labelledby="profile-heading">
+              <div class="profile-hero">
+                <div class="profile-avatar" id="profile-avatar-badge" aria-hidden="true">K5</div>
+                <div>
+                  <h2 id="profile-heading" class="view-title">Profil &amp; Pengaturan Mesin</h2>
+                  <p class="panel-sub">Kelompok 05 Strategi Algoritma</p>
+                </div>
+              </div>
+
+              <form id="settings-form" class="form-stack">
+                <div class="form-field">
+                  <label for="set-user-name">Nama Pengguna di Beranda</label>
+                  <input type="text" id="set-user-name" class="input-control" value="Kelompok 05">
+                </div>
+                <div class="two-col-compact">
+                  <div class="form-field">
+                    <label for="set-bf-max">Batas Brute Force (max_n)</label>
+                    <input type="number" id="set-bf-max" class="input-control" min="1" max="28" value="25">
+                  </div>
+                  <div class="form-field">
+                    <label for="set-node-limit">Batas Node BT / B&amp;B</label>
+                    <input type="number" id="set-node-limit" class="input-control" min="100" max="50000000" step="1000" value="5000000">
+                  </div>
+                </div>
+                <div class="form-field">
+                  <label for="set-dp-cells">Batas Sel Tabel DP (max_cells)</label>
+                  <input type="number" id="set-dp-cells" class="input-control" min="1000" max="50000000" step="100000" value="20000000">
+                </div>
+                <button type="submit" class="btn-primary">Simpan Pengaturan</button>
+              </form>
+            </section>
+
+            <section class="panel" aria-labelledby="team-heading">
+              <h3 id="team-heading">Pembagian Modul Kelompok 05</h3>
+              <p class="panel-sub">Seluruh modul berikut terhubung langsung ke antarmuka web Python ini.</p>
+              <div id="team-list" class="mini-list"></div>
+            </section>
+          </div>
+
+          <!-- Pembaca Dokumentasi (docs/*.md & README.md) -->
+          <section class="panel" aria-labelledby="docs-heading">
+            <div class="panel-header">
+              <div>
+                <h3 id="docs-heading">Laporan &amp; Dokumentasi Proyek (docs/*.md)</h3>
+                <p class="panel-sub">Dibaca langsung dari berkas Markdown di repositori.</p>
+              </div>
+              <div class="form-field">
+                <label for="docs-select" class="sr-only">Pilih dokumen laporan</label>
+                <select id="docs-select" class="select-control"></select>
+              </div>
+            </div>
+            <article id="docs-reader" class="docs-article"></article>
+          </section>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Knapsack Planner 0/1 • Tugas Proyek Strategi Algoritma Kelompok 05 • Python Web UI</span>
+      </footer>
+    </div>
+
+    <!-- Navigasi Bawah Khusus Mobile (< 640px) -->
+    <nav class="bottom-nav" aria-label="Navigasi seluler">
+      <a href="#dashboard" class="bottom-link is-active" data-nav="dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="9" rx="1.5" />
+          <rect x="14" y="3" width="7" height="5" rx="1.5" />
+          <rect x="14" y="12" width="7" height="9" rx="1.5" />
+          <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+        <span>Beranda</span>
+      </a>
+      <a href="#items" class="bottom-link" data-nav="items">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+        </svg>
+        <span>Item</span>
+      </a>
+      <a href="#algorithms" class="bottom-link" data-nav="algorithms">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 6h16M4 12h10M4 18h6" />
+          <circle cx="18" cy="15" r="3" />
+        </svg>
+        <span>Algoritma</span>
+      </a>
+      <a href="#summary" class="bottom-link" data-nav="summary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 19V9M10 19V5M16 19v-7M22 19H2" />
+        </svg>
+        <span>Rekap</span>
+      </a>
+      <a href="#profile" class="bottom-link" data-nav="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c1.5-4 14.5-4 16 0" />
+        </svg>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Modal Detail Item (sesuai Screen 10 referensi, mendukung Escape & fokus balik) -->
+  <dialog id="item-detail-dialog" class="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h2 id="dialog-title">Detail Item</h2>
+      <button type="button" class="icon-btn" id="dialog-close-btn" aria-label="Tutup detail item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <dl class="detail-list" id="dialog-detail-body"></dl>
+    <div class="dialog-actions">
+      <button type="button" class="btn-danger-soft" id="dialog-delete-btn">Hapus</button>
+      <button type="button" class="btn-primary" id="dialog-edit-btn">Edit</button>
+    </div>
+  </dialog>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

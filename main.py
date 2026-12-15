@@ -93,12 +93,12 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=42, help="seed data acak (default 42)")
     ap.add_argument("--ratio", type=float, default=0.5, help="anggaran = ratio x total biaya (default 0.5)")
     ap.add_argument("--detail", action="store_true", help="tampilkan item terpilih tiap algoritma")
-    ap.add_argument("--ui", action="store_true", help="buka antarmuka web (Streamlit)")
+    ap.add_argument("--ui", action="store_true", help="buka antarmuka web Python")
     a = ap.parse_args(argv)
 
     if a.ui:
         app = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui", "app.py")
-        return subprocess.call([sys.executable, "-m", "streamlit", "run", app])
+        return subprocess.call([sys.executable, app])
 
     if a.csv:
         if a.budget is None:
