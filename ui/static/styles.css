@@ -1127,7 +1127,7 @@ textarea.input-control {
   background: #FFFFFF;
 }
 
-/* Profile & Docs */
+/* Profile */
 .profile-hero {
   display: flex;
   align-items: center;
@@ -1147,31 +1147,6 @@ textarea.input-control {
   font-size: 1.25rem;
   font-weight: 700;
   flex-shrink: 0;
-}
-
-.docs-article {
-  background: var(--bg-canvas);
-  border: 1px solid var(--border-hairline);
-  border-radius: 12px;
-  padding: 16px;
-  font-size: 0.92rem;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-
-.docs-article h1,
-.docs-article h2,
-.docs-article h3 {
-  margin: 14px 0 6px 0;
-  color: var(--ink-primary);
-}
-
-.docs-article pre {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
-  padding: 10px 12px;
-  border-radius: 8px;
-  overflow-x: auto;
 }
 
 /* Native Detail Modal */

@@ -112,19 +112,9 @@ class KnapsackHTTPHandler(BaseHTTPRequestHandler):
                 },
                 "greedy_failure": services.get_greedy_failure_data(),
                 "benchmark": services.load_benchmark_results(),
-                "docs": services.list_docs(),
                 "team": services.TEAM_MEMBERS,
             }
             self._send_json(HTTPStatus.OK, payload)
-            return
-
-        if path == "/api/docs":
-            qs = urllib.parse.parse_qs(parsed.query)
-            slug = (qs.get("slug") or ["laporan_lengkap"])[0]
-            try:
-                self._send_json(HTTPStatus.OK, services.read_doc(slug))
-            except ValueError as exc:
-                self._send_json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
             return
 
         self._send_json(HTTPStatus.NOT_FOUND, {"error": "Endpoint tidak ditemukan."})

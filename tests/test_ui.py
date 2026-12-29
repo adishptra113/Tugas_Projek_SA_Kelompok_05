@@ -85,7 +85,6 @@ class TestKnapsackWebUI(unittest.TestCase):
         self.assertEqual(len(data["greedy_failure"]["cases"]), 3)
         self.assertEqual(len(data["benchmark"]["images"]), 5)
         self.assertTrue(len(data["benchmark"]["tables"]["ringkasan"]) > 0)
-        self.assertTrue(len(data["docs"]) >= 4)
 
     def test_solve_studi_kasus_kampus_optimal_405(self):
         _, raw = self._get("/api/bootstrap")
@@ -155,10 +154,6 @@ class TestKnapsackWebUI(unittest.TestCase):
         st_gs, gs = self._post_json("/api/greedy-stats", {"n": 10, "trials": 20, "seed": 3, "ratio": 0.5})
         self.assertEqual(st_gs, 200)
         self.assertTrue(0 <= gs["persen_optimal"] <= 100)
-
-        st_doc, doc_raw = self._get("/api/docs?slug=laporan_lengkap")
-        self.assertEqual(st_doc, 200)
-        self.assertIn("Knapsack", json.loads(doc_raw)["content"])
 
         with urllib.request.urlopen(f"{self.base_url}/benchmark/hasil/grafik_waktu_vs_n.png", timeout=10) as resp:
             self.assertEqual(resp.status, 200)
