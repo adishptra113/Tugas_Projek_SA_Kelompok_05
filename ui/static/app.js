@@ -8,7 +8,7 @@
     add_scenario: "Tambah Skenario",
     algorithms: "Lab Algoritma",
     summary: "Rekap & Benchmark",
-    profile: "Profil & Laporan",
+    profile: "Profil",
   };
 
   const state = {
@@ -23,7 +23,6 @@
     lastSolve: null,
     greedyFailure: { cases: [] },
     benchmark: { tables: {}, images: [] },
-    docs: [],
     team: [],
     dialogItemIndex: -1,
     dialogReturnEl: null,
@@ -767,7 +766,7 @@
       .join("");
   }
 
-  // ---------------- Profile, Team & Docs ----------------
+  // ---------------- Profile & Team ----------------
   function renderProfilePage() {
     $("profile-avatar-badge").textContent = getInitials(state.userName);
     $("set-user-name").value = state.userName;
@@ -785,61 +784,6 @@
         </div>
       `)
       .join("");
-  }
-
-  function renderMarkdownBasic(md) {
-    const lines = String(md || "").split(/\r?\n/);
-    let html = "";
-    let inCode = false;
-    let inList = false;
-
-    for (const raw of lines) {
-      if (raw.trim().startsWith("```")) {
-        if (inList) { html += "</ul>"; inList = false; }
-        html += inCode ? "</pre>" : "<pre>";
-        inCode = !inCode;
-        continue;
-      }
-      if (inCode) {
-        html += `${esc(raw)}\n`;
-        continue;
-      }
-      const line = raw.trim();
-      if (!line) {
-        if (inList) { html += "</ul>"; inList = false; }
-        continue;
-      }
-      if (line.startsWith("### ")) {
-        if (inList) { html += "</ul>"; inList = false; }
-        html += `<h3>${esc(line.slice(4))}</h3>`;
-      } else if (line.startsWith("## ")) {
-        if (inList) { html += "</ul>"; inList = false; }
-        html += `<h2>${esc(line.slice(3))}</h2>`;
-      } else if (line.startsWith("# ")) {
-        if (inList) { html += "</ul>"; inList = false; }
-        html += `<h3>${esc(line.slice(2))}</h3>`;
-      } else if (line.startsWith("- ") || line.startsWith("* ")) {
-        if (!inList) { html += "<ul>"; inList = true; }
-        html += `<li>${esc(line.slice(2))}</li>`;
-      } else {
-        if (inList) { html += "</ul>"; inList = false; }
-        html += `<p>${esc(line)}</p>`;
-      }
-    }
-    if (inList) html += "</ul>";
-    if (inCode) html += "</pre>";
-    return html;
-  }
-
-  async function loadDoc(slug) {
-    const reader = $("docs-reader");
-    reader.innerHTML = "<p>Memuat dokumen...</p>";
-    try {
-      const data = await apiJson(`/api/docs?slug=${encodeURIComponent(slug)}`);
-      reader.innerHTML = renderMarkdownBasic(data.content);
-    } catch (err) {
-      reader.innerHTML = `<p>${esc(err.message)}</p>`;
-    }
   }
 
   function downloadCsvFile(filename, csvText) {
@@ -1159,7 +1103,7 @@
       }
     });
 
-    // Settings & Docs
+    // Settings
     $("settings-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       state.userName = $("set-user-name").value.trim() || "Kelompok 05";
@@ -1172,7 +1116,6 @@
       await runSolve(false);
     });
 
-    $("docs-select").addEventListener("change", (e) => loadDoc(e.target.value));
     window.addEventListener("hashchange", () => {
       const h = window.location.hash.replace(/^#/, "");
       if (h) navigate(h, false);
@@ -1192,20 +1135,10 @@
       state.limits = data.limits || state.limits;
       state.greedyFailure = data.greedy_failure || { cases: [] };
       state.benchmark = data.benchmark || { tables: {}, images: [] };
-      state.docs = data.docs || [];
       state.team = data.team || [];
 
       renderScenarioSelect();
       renderAlgoCheckboxes();
-
-      const docsSel = $("docs-select");
-      docsSel.innerHTML = state.docs
-        .filter((d) => d.exists)
-        .map((d) => `<option value="${esc(d.slug)}">${esc(d.title)}</option>`)
-        .join("");
-      if (docsSel.value) {
-        loadDoc(docsSel.value);
-      }
 
       clearStatus();
       await runSolve(false);

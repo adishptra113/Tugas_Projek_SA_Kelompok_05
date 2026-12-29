@@ -19,7 +19,6 @@ from data.generator import generate_instance
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
 BENCH_DIR = os.path.join(ROOT_DIR, "benchmark", "hasil")
-DOCS_DIR = os.path.join(ROOT_DIR, "docs")
 
 ALGO_META = [
     {
@@ -70,14 +69,6 @@ ALGO_META = [
 ]
 
 ALGO_BY_KEY = {m["key"]: m for m in ALGO_META}
-
-DOC_FILES = [
-    {"slug": "laporan_lengkap", "title": "Laporan Lengkap Kelompok 05", "path": os.path.join(DOCS_DIR, "laporan_lengkap.md")},
-    {"slug": "draf_anggota3", "title": "Draf Anggota 3: Backtracking & B&B", "path": os.path.join(DOCS_DIR, "draf_anggota3_backtracking_bnb.md")},
-    {"slug": "draf_anggota4", "title": "Draf Anggota 4: Hasil Eksperimen", "path": os.path.join(DOCS_DIR, "draf_anggota4_hasil_eksperimen.md")},
-    {"slug": "draf_anggota5", "title": "Draf Anggota 5: Kesimpulan & Demo", "path": os.path.join(DOCS_DIR, "draf_anggota5_kesimpulan.md")},
-    {"slug": "readme", "title": "README Proyek", "path": os.path.join(ROOT_DIR, "README.md")},
-]
 
 PNG_INFO = [
     ("grafik_waktu_vs_n.png", "Waktu Eksekusi vs Jumlah Item (n)"),
@@ -509,18 +500,3 @@ def run_live_benchmark(
         "benchmark": loaded,
     }
 
-
-def list_docs() -> list[dict]:
-    return [
-        {"slug": d["slug"], "title": d["title"], "exists": os.path.exists(d["path"])}
-        for d in DOC_FILES
-    ]
-
-
-def read_doc(slug: str) -> dict:
-    doc = next((d for d in DOC_FILES if d["slug"] == slug), None)
-    if not doc or not os.path.exists(doc["path"]):
-        raise ValueError(f"Dokumen '{slug}' tidak ditemukan.")
-    with open(doc["path"], encoding="utf-8") as fh:
-        content = fh.read()
-    return {"slug": doc["slug"], "title": doc["title"], "content": content}
